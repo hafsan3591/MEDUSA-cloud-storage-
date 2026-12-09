@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: medusa-cloud-storage
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 180
+    plan: starter
+    disk:
+      name: medusa-cloud-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: GROUP_ID
+        value: "-1005902960711"
+      - key: ADMIN_ID
+        value: "8728427543"
+      - key: SITE_PASSWORD
+        value: "HK-385-HK"
+      - key: FLASK_SECRET
+        generateValue: true
+      - key: DATA_DIR
+        value: "/opt/render/project/src/data"
+      - key: MAX_UPLOAD_MB
+        value: "20"
+      - key: DAILY_BACKUP_HOURS
+        value: "24"
